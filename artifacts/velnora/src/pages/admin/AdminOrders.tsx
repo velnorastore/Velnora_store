@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { X, LayoutDashboard, Package, ShoppingCart, Settings, LogOut, Eye } from "lucide-react";
+import { X, LayoutDashboard, Package, ShoppingCart, Settings, LogOut, Eye, Tag } from "lucide-react";
 import { useOrders, updateOrder } from "@/hooks/useOrders";
 import { useAuth } from "@/contexts/AuthContext";
 import type { Order } from "@/types";
@@ -55,6 +55,7 @@ export default function AdminOrders() {
             { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
             { href: "/admin/products", label: "Products", icon: Package },
             { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
+            { href: "/admin/promo-codes", label: "Promo Codes", icon: Tag },
             { href: "/admin/settings", label: "Settings", icon: Settings },
           ].map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href}>

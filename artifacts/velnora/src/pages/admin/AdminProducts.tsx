@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { Link } from "wouter";
-import { Plus, Pencil, Trash2, X, Upload, LayoutDashboard, Package, ShoppingCart, Settings, LogOut } from "lucide-react";
+import { Plus, Pencil, Trash2, X, Upload, LayoutDashboard, Package, ShoppingCart, Settings, LogOut, Tag } from "lucide-react";
 import { useProducts, addProduct, updateProduct, deleteProduct } from "@/hooks/useProducts";
 import { useAuth } from "@/contexts/AuthContext";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
@@ -119,6 +119,7 @@ export default function AdminProducts() {
             { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
             { href: "/admin/products", label: "Products", icon: Package },
             { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
+            { href: "/admin/promo-codes", label: "Promo Codes", icon: Tag },
             { href: "/admin/settings", label: "Settings", icon: Settings },
           ].map(({ href, label, icon: Icon }) => (
             <Link key={href} href={href}>

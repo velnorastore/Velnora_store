@@ -16,6 +16,7 @@ import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminProducts from "@/pages/admin/AdminProducts";
 import AdminOrders from "@/pages/admin/AdminOrders";
 import AdminSettings from "@/pages/admin/AdminSettings";
+import AdminPromoCodes from "@/pages/admin/AdminPromoCodes";
 import OrderTrackingPage from "@/pages/OrderTrackingPage";
 import NotFound from "@/pages/not-found";
 
@@ -46,6 +47,7 @@ function Router() {
       <Route path="/admin" component={() => <ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
       <Route path="/admin/products" component={() => <ProtectedRoute><AdminProducts /></ProtectedRoute>} />
       <Route path="/admin/orders" component={() => <ProtectedRoute><AdminOrders /></ProtectedRoute>} />
+      <Route path="/admin/promo-codes" component={() => <ProtectedRoute><AdminPromoCodes /></ProtectedRoute>} />
       <Route path="/admin/settings" component={() => <ProtectedRoute><AdminSettings /></ProtectedRoute>} />
       <Route component={NotFound} />
     </Switch>

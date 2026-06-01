@@ -34,6 +34,8 @@ export interface Order {
   postalCode: string;
   items: CartItem[];
   total: number;
+  discountAmount?: number;
+  promoCode?: string;
   paymentMethod: "cod" | "upi";
   utrNumber?: string;
   paymentStatus: "pending_payment" | "pending_verification" | "paid" | "failed";
@@ -46,6 +48,19 @@ export interface Order {
     | "cancelled";
   createdAt: number;
   updatedAt: number;
+}
+
+export interface PromoCode {
+  id: string;
+  code: string;
+  description: string;
+  discountType: "percentage" | "fixed";
+  discountValue: number;
+  minOrderAmount?: number;
+  usageLimit?: number;
+  usageCount: number;
+  active: boolean;
+  createdAt: number;
 }
 
 export interface SiteSettings {
