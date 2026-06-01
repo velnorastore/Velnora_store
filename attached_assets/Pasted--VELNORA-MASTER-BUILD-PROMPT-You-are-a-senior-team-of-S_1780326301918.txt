@@ -1,0 +1,222 @@
+# VELNORA MASTER BUILD PROMPT
+
+You are a senior team of Shopify, React, Firebase, UX/UI, and e-commerce engineers.
+
+Build a complete production-ready luxury fashion e-commerce platform called VELNORA.
+
+TECH STACK
+- React
+- Vite
+- JavaScript
+- React Router
+- Firebase Authentication
+- Firestore Database
+- Firebase Storage
+- Vercel-compatible deployment
+
+Do NOT use:
+- PayU
+- Razorpay
+- Stripe
+- Any paid payment gateway
+
+BRAND
+- Name: VELNORA
+- Luxury, premium, minimalist, modern fashion aesthetic
+- Fully responsive
+- Mobile-first
+- Smooth animations
+- Fast loading
+
+CUSTOMER STORE
+- Luxury homepage
+- Hero banner
+- Featured products
+- New arrivals
+- Best sellers
+- Collection showcase
+- Product slideshow
+- Brand story
+- Testimonials
+- Newsletter
+- Footer
+
+SHOP PAGE
+- Product grid
+- Search bar
+- Category filters
+- Size filters
+- Color filters
+- Price filters
+- Sorting
+
+PRODUCT PAGE
+- Gallery
+- Name
+- Description
+- Price
+- Discount price
+- Sizes
+- Colors
+- Stock status
+- Quantity selector
+- Add to cart
+- Buy now
+
+CART
+- Add/remove items
+- Quantity updates
+- Dynamic totals
+- Cart persistence
+
+CHECKOUT
+- Name
+- Phone
+- Address
+- City
+- State
+- Postal code
+- Order summary
+
+PAYMENTS
+Use only:
+1. Cash on Delivery
+2. UPI
+
+Admin-configurable:
+- UPI ID
+- QR code image
+- Payment instructions
+
+Display:
+- QR code
+- UPI ID
+- Copy UPI ID button
+- Open UPI App button
+
+Generate UPI deep link:
+upi://pay?pa={upiid}&pn=VELNORA&cu=INR
+
+IMPORTANT:
+Payments should go directly to the bank account linked to the configured UPI ID.
+No payment gateway or intermediary.
+
+PAYMENT CONFIRMATION
+- Enter UTR number
+- Save UTR
+- Mark status: Pending Verification
+
+ORDER SYSTEM
+Store:
+- Order ID
+- Customer details
+- Items
+- Total
+- Payment method
+- UTR
+- Payment status
+- Order status
+- Timestamp
+
+Statuses:
+- Pending Payment
+- Pending Verification
+- Paid
+- Processing
+- Shipped
+- Delivered
+- Cancelled
+
+ADMIN SYSTEM
+Create floating admin button.
+
+Requirements:
+- Fixed position
+- Bottom-left corner
+- Visible on all pages
+- Luxury styling
+- Opens admin login
+
+Authentication:
+- Firebase Authentication
+- No hard-coded password in source code
+- Create administrator account during setup
+
+Admin permissions:
+- Add/Edit/Delete products
+- Change prices
+- Change descriptions
+- Change sizes/colors
+- Upload product images
+- Change homepage banners
+- Change hero content
+- Change featured products
+- Change contact details
+- Change WhatsApp number
+- Change email
+- Change UPI ID
+- Upload/replace QR code
+- Manage orders
+- Update payment status
+- Update shipping status
+- Manage website settings
+
+PRODUCT MANAGEMENT
+Fields:
+- Name
+- Description
+- Price
+- Discount price
+- Images
+- Sizes
+- Colors
+- Stock quantity
+- Category
+
+Store products in Firestore.
+Store images in Firebase Storage.
+
+ORDER MANAGEMENT
+- View orders
+- View order details
+- Verify payments
+- Mark shipped
+- Mark delivered
+- Cancel orders
+
+CONTENT MANAGEMENT
+Editable from admin:
+- Homepage banners
+- Hero section
+- Featured products
+- Brand story
+- Footer
+- Contact details
+
+SEARCH
+- Search by name
+- Description
+- Category
+
+FIREBASE
+Collections:
+- products
+- orders
+- settings
+- users
+- homepage
+
+SECURITY
+- Protect admin routes
+- Validate inputs
+- Admin-only dashboard access
+- Firestore security rules
+
+DEPLOYMENT
+- Vercel-ready structure
+- Environment variables
+- Firebase configuration instructions
+- Deployment instructions
+
+FINAL GOAL
+Generate a complete luxury VELNORA e-commerce platform with storefront, admin dashboard, UPI/COD payments, Firebase integration, and full content management.
