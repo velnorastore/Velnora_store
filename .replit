@@ -26,3 +26,18 @@ externalPort = 80
 [[ports]]
 localPort = 8081
 externalPort = 8081
+
+[[ports]]
+localPort = 23559
+externalPort = 3000
+
+[userenv]
+
+[userenv.shared]
+VITE_FIREBASE_API_KEY = "AIzaSyCFMJoT8dEatSqQ0kEcP0lQxVmPz-6VJ8U"
+VITE_FIREBASE_AUTH_DOMAIN = "velnora-store.firebaseapp.com"
+VITE_FIREBASE_PROJECT_ID = "velnora-store"
+VITE_FIREBASE_STORAGE_BUCKET = "velnora-store.firebasestorage.app"
+VITE_FIREBASE_MESSAGING_SENDER_ID = "462843310957"
+VITE_FIREBASE_APP_ID = "1:462843310957:web:6d16bdc3a34415bb1ba064"
+VITE_FIREBASE_MEASUREMENT_ID = "G-F373LHE3K5"

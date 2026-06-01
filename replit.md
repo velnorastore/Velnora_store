@@ -1,44 +1,76 @@
-# [Project name]
+# VELNORA
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A complete luxury fashion e-commerce platform with storefront, admin dashboard, Firebase backend, and UPI/COD payments.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/velnora run dev` — run the VELNORA storefront (port 23559)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React + Vite + Tailwind CSS
+- Routing: Wouter
+- Backend/DB: Firebase (Auth, Firestore, Storage)
+- Fonts: Cormorant Garamond (headings) + Inter (body)
+- Build: Vite
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/velnora/src/` — main storefront app
+- `artifacts/velnora/src/pages/` — all pages (Home, Shop, Product, Cart, Checkout)
+- `artifacts/velnora/src/pages/admin/` — admin dashboard pages
+- `artifacts/velnora/src/components/` — shared components (Navbar, Footer, ProductCard, AdminButton, etc.)
+- `artifacts/velnora/src/contexts/` — AuthContext (Firebase Auth) + CartContext (localStorage)
+- `artifacts/velnora/src/hooks/` — useProducts, useOrders, useSettings (Firestore real-time)
+- `artifacts/velnora/src/lib/firebase.ts` — Firebase initialization
+- `artifacts/velnora/src/types/index.ts` — TypeScript types (Product, Order, SiteSettings)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Firebase Firestore for all data (products, orders, settings, admins)
+- Firebase Storage for product images and UPI QR codes
+- Firebase Auth for admin authentication — admin privilege checked via `admins/{uid}` Firestore doc
+- Cart persisted in localStorage, synced via CartContext
+- No payment gateway — UPI deep link + UTR entry; COD option
+- Admin identified by existence of doc in `admins` collection (no hardcoded credentials)
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Luxury homepage with hero slideshow, category grid, featured/new/best-seller sections, brand story, testimonials, newsletter
+- Shop page with full filter/sort (category, size, color, price, search)
+- Product detail with image gallery, size/color selectors, quantity, add-to-cart, buy now
+- Cart with live quantity editing and persistence
+- Checkout with delivery form, UPI QR code + copy/deep-link, UTR entry, COD option
+- Floating admin button (bottom-left) on all pages
+- Admin dashboard: stats overview, recent orders table
+- Admin products: full CRUD with Firebase Storage image uploads
+- Admin orders: view, verify payments, update shipping status
+- Admin settings: UPI ID, QR code upload, hero content, contact details, footer
+
+## Firebase Setup Required
+
+To make the admin login work, you need to:
+1. In Firebase Console → Authentication → Sign-in method, enable Email/Password
+2. Create an admin user account in Authentication
+3. In Firestore, create a document at `admins/{uid}` (the uid of the admin user you created)
+4. Set up Firestore Security Rules to protect write access
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- No payment gateways (Stripe/PayU/Razorpay) — UPI and COD only
+- Luxury, premium, minimalist aesthetic
+- Mobile-first, fully responsive
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Firebase env vars are prefixed with `VITE_` to be accessible on the frontend
+- Admin auth: user must exist in Firebase Auth AND have a doc in the `admins/{uid}` Firestore collection
+- After adding new products in admin panel, they appear in real-time (Firestore onSnapshot)
+- Firebase Storage rules must allow writes for image uploads to work
 
 ## Pointers
 
