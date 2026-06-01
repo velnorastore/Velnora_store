@@ -37,7 +37,7 @@ export default function Footer() {
           <div>
             <h4 className="text-xs tracking-widest uppercase text-white mb-4">Help</h4>
             <ul className="space-y-3 text-sm">
-              <li><Link href="/orders"><span className="hover:text-white cursor-pointer transition-colors">Track Order</span></Link></li>
+              <li><Link href="/track-order"><span className="hover:text-white cursor-pointer transition-colors">Track Order</span></Link></li>
               <li><span className="hover:text-white cursor-pointer transition-colors">Size Guide</span></li>
               <li><span className="hover:text-white cursor-pointer transition-colors">Returns</span></li>
               <li><span className="hover:text-white cursor-pointer transition-colors">FAQ</span></li>

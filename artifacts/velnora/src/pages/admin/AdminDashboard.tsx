@@ -35,8 +35,8 @@ export default function AdminDashboard() {
   const processing = orders.filter((o) => o.orderStatus === "processing").length;
   const shipped = orders.filter((o) => o.orderStatus === "shipped").length;
 
-  const handleLogout = async () => {
-    await logout();
+  const handleLogout = () => {
+    logout();
     setLocation("/");
   };
 

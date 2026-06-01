@@ -14,7 +14,7 @@ export default function Navbar() {
     { label: "Shop", href: "/shop" },
     { label: "New Arrivals", href: "/shop?filter=new" },
     { label: "Best Sellers", href: "/shop?filter=best" },
-    { label: "Collections", href: "/shop?filter=featured" },
+    { label: "Track Order", href: "/track-order" },
   ];
 
   return (

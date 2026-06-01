@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Package, ShoppingCart, Settings, LogOut, Upload, Check } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingCart, Settings, LogOut, Upload, Check, Bell } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSettings, saveSettings } from "@/hooks/useSettings";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
@@ -52,7 +52,7 @@ export default function AdminSettings() {
     }
   };
 
-  const handleLogout = async () => { await logout(); setLocation("/"); };
+  const handleLogout = () => { logout(); setLocation("/"); };
 
   return (
     <div className="flex min-h-screen bg-stone-50">
@@ -100,6 +100,27 @@ export default function AdminSettings() {
 
         {loading ? <div className="text-center py-20 text-stone-400">Loading...</div> : (
           <div className="space-y-8">
+            {/* Order Notifications */}
+            <section className="bg-white p-6 shadow-sm border-l-4 border-amber-400">
+              <div className="flex items-center gap-2 mb-1">
+                <Bell size={16} className="text-amber-600" />
+                <h2 className="text-sm font-medium text-stone-900">Order Notifications</h2>
+              </div>
+              <p className="text-xs text-stone-500 mb-4">When a customer places an order, a WhatsApp message will be sent to this number.</p>
+              <div>
+                <label className="block text-xs tracking-widest uppercase text-stone-500 mb-1.5">Admin WhatsApp Number</label>
+                <input
+                  value={form.adminPhone || ""}
+                  onChange={(e) => update("adminPhone", e.target.value)}
+                  placeholder="+91 XXXXX XXXXX"
+                  type="tel"
+                  className="w-full border border-stone-200 px-3 py-2 text-sm focus:outline-none focus:border-stone-900"
+                  data-testid="input-adminPhone"
+                />
+                <p className="text-xs text-stone-400 mt-1">Include country code, e.g. +91 98765 43210</p>
+              </div>
+            </section>
+
             {/* UPI Payment */}
             <section className="bg-white p-6 shadow-sm">
               <h2 className="text-sm font-medium text-stone-900 mb-4 pb-3 border-b border-stone-100">UPI Payment Settings</h2>
@@ -130,9 +151,9 @@ export default function AdminSettings() {
               <h2 className="text-sm font-medium text-stone-900 mb-4 pb-3 border-b border-stone-100">Contact Details</h2>
               <div className="space-y-4">
                 {[
-                  { label: "WhatsApp Number", key: "whatsappNumber" },
-                  { label: "Email", key: "email" },
-                  { label: "Address", key: "contactAddress" },
+                  { label: "Customer WhatsApp Number", key: "whatsappNumber" },
+                  { label: "Support Email", key: "email" },
+                  { label: "Store Address", key: "contactAddress" },
                 ].map(({ label, key }) => (
                   <div key={key}>
                     <label className="block text-xs tracking-widest uppercase text-stone-500 mb-1">{label}</label>

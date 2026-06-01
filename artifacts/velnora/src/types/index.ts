@@ -53,6 +53,7 @@ export interface SiteSettings {
   upiQrCodeUrl: string;
   paymentInstructions: string;
   whatsappNumber: string;
+  adminPhone: string;
   email: string;
   heroTitle: string;
   heroSubtitle: string;

@@ -104,7 +104,7 @@ export default function AdminProducts() {
     await deleteProduct(id);
   };
 
-  const handleLogout = async () => { await logout(); setLocation("/"); };
+  const handleLogout = () => { logout(); setLocation("/"); };
 
   return (
     <div className="flex min-h-screen bg-stone-50">

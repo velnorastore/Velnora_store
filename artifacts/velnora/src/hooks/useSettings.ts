@@ -8,6 +8,7 @@ const DEFAULT_SETTINGS: SiteSettings = {
   upiQrCodeUrl: "",
   paymentInstructions: "Scan the QR code or use the UPI ID to complete your payment. Enter the UTR number after payment.",
   whatsappNumber: "+91 9999999999",
+  adminPhone: "",
   email: "support@velnora.com",
   heroTitle: "Elevate Your Style",
   heroSubtitle: "Discover curated luxury fashion crafted for the discerning few",

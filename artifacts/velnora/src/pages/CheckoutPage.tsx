@@ -1,12 +1,20 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { Copy, Check, ExternalLink, ShoppingBag } from "lucide-react";
+import { Copy, Check, ExternalLink, ShoppingBag, MessageCircle } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { useSettings } from "@/hooks/useSettings";
 import { createOrder } from "@/hooks/useOrders";
 import type { Order } from "@/types";
 
 type Step = "details" | "payment" | "confirmation";
+
+function sendWhatsAppNotification(adminPhone: string, orderId: string, customerName: string, total: number, paymentMethod: string, items: number) {
+  const phone = adminPhone.replace(/[^0-9]/g, "");
+  if (!phone) return;
+  const msg = `🛍️ *New VELNORA Order!*\n\nOrder ID: ${orderId}\nCustomer: ${customerName}\nItems: ${items}\nTotal: ₹${total.toLocaleString("en-IN")}\nPayment: ${paymentMethod === "cod" ? "Cash on Delivery" : "UPI"}\n\nCheck admin panel for details.`;
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank");
+}
 
 export default function CheckoutPage() {
   const { items, total, clearCart } = useCart();
@@ -24,6 +32,7 @@ export default function CheckoutPage() {
     phone: "",
     email: "",
     address: "",
+    landmark: "",
     city: "",
     state: "",
     postalCode: "",
@@ -51,7 +60,7 @@ export default function CheckoutPage() {
         customerName: form.name,
         customerPhone: form.phone,
         customerEmail: form.email,
-        address: form.address,
+        address: `${form.address}${form.landmark ? ", " + form.landmark : ""}`,
         city: form.city,
         state: form.state,
         postalCode: form.postalCode,
@@ -66,9 +75,14 @@ export default function CheckoutPage() {
       };
 
       const ref = await createOrder(orderData);
-      setOrderId(ref.id);
+      const newOrderId = ref.id;
+      setOrderId(newOrderId);
       clearCart();
       setStep("confirmation");
+
+      if (settings.adminPhone) {
+        sendWhatsAppNotification(settings.adminPhone, newOrderId, form.name, total, paymentMethod, items.length);
+      }
     } catch (err) {
       console.error(err);
       alert("Failed to place order. Please try again.");
@@ -97,18 +111,29 @@ export default function CheckoutPage() {
             <Check size={28} className="text-green-600" />
           </div>
           <h1 className="text-3xl font-light text-stone-900 mb-3">Order Placed!</h1>
-          <p className="text-stone-500 text-sm mb-2">Thank you for shopping with VELNORA.</p>
-          <p className="text-xs text-stone-400 mb-2">Order ID: <span className="font-mono font-medium text-stone-600">{orderId}</span></p>
+          <p className="text-stone-500 text-sm mb-3">Thank you for shopping with VELNORA.</p>
+          <p className="text-xs text-stone-500 mb-1">Order ID:</p>
+          <p className="font-mono font-medium text-stone-900 text-sm mb-4 bg-stone-50 px-4 py-2 border border-stone-100">{orderId}</p>
           {paymentMethod === "upi" && utrNumber && (
-            <p className="text-xs text-stone-500 mb-6">UTR: <span className="font-mono">{utrNumber}</span> — Your payment is under verification.</p>
+            <p className="text-xs text-stone-500 mb-3">UTR: <span className="font-mono">{utrNumber}</span> — under verification.</p>
           )}
           {paymentMethod === "cod" && (
-            <p className="text-xs text-stone-500 mb-6">Cash on Delivery selected. Pay when your order arrives.</p>
+            <p className="text-xs text-stone-500 mb-3">Cash on Delivery — pay when your order arrives.</p>
           )}
-          <p className="text-sm text-stone-600 mb-8">We'll send updates to {form.email || form.phone}.</p>
-          <button onClick={() => setLocation("/")} className="bg-stone-900 text-white px-10 py-3.5 text-xs tracking-widest uppercase hover:bg-stone-700 transition-colors" data-testid="button-continue-shopping">
-            Continue Shopping
-          </button>
+          <p className="text-sm text-stone-600 mb-3">We'll send updates to <span className="font-medium">{form.phone}</span>.</p>
+          <p className="text-xs text-stone-400 mb-8">Save your Order ID to track your order status anytime.</p>
+
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <button
+              onClick={() => setLocation(`/track-order?id=${orderId}&phone=${encodeURIComponent(form.phone)}`)}
+              className="border border-stone-900 text-stone-900 px-8 py-3.5 text-xs tracking-widest uppercase hover:bg-stone-900 hover:text-white transition-colors"
+            >
+              Track Order
+            </button>
+            <button onClick={() => setLocation("/")} className="bg-stone-900 text-white px-8 py-3.5 text-xs tracking-widest uppercase hover:bg-stone-700 transition-colors" data-testid="button-continue-shopping">
+              Continue Shopping
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -144,17 +169,21 @@ export default function CheckoutPage() {
                     <input required value={form.name} onChange={(e) => update("name", e.target.value)} className="w-full border border-stone-200 px-3 py-2.5 text-sm focus:outline-none focus:border-stone-900 transition-colors" data-testid="input-name" />
                   </div>
                   <div>
-                    <label className="block text-xs tracking-widest uppercase text-stone-500 mb-1.5">Phone *</label>
-                    <input required value={form.phone} onChange={(e) => update("phone", e.target.value)} className="w-full border border-stone-200 px-3 py-2.5 text-sm focus:outline-none focus:border-stone-900 transition-colors" data-testid="input-phone" />
+                    <label className="block text-xs tracking-widest uppercase text-stone-500 mb-1.5">Phone Number *</label>
+                    <input required type="tel" value={form.phone} onChange={(e) => update("phone", e.target.value)} placeholder="+91 XXXXX XXXXX" className="w-full border border-stone-200 px-3 py-2.5 text-sm focus:outline-none focus:border-stone-900 transition-colors" data-testid="input-phone" />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs tracking-widest uppercase text-stone-500 mb-1.5">Email</label>
+                  <label className="block text-xs tracking-widest uppercase text-stone-500 mb-1.5">Email Address</label>
                   <input type="email" value={form.email} onChange={(e) => update("email", e.target.value)} className="w-full border border-stone-200 px-3 py-2.5 text-sm focus:outline-none focus:border-stone-900 transition-colors" data-testid="input-email" />
                 </div>
                 <div>
-                  <label className="block text-xs tracking-widest uppercase text-stone-500 mb-1.5">Address *</label>
-                  <input required value={form.address} onChange={(e) => update("address", e.target.value)} className="w-full border border-stone-200 px-3 py-2.5 text-sm focus:outline-none focus:border-stone-900 transition-colors" data-testid="input-address" />
+                  <label className="block text-xs tracking-widest uppercase text-stone-500 mb-1.5">Street Address *</label>
+                  <input required value={form.address} onChange={(e) => update("address", e.target.value)} placeholder="House / Flat no., Street, Area" className="w-full border border-stone-200 px-3 py-2.5 text-sm focus:outline-none focus:border-stone-900 transition-colors" data-testid="input-address" />
+                </div>
+                <div>
+                  <label className="block text-xs tracking-widest uppercase text-stone-500 mb-1.5">Landmark</label>
+                  <input value={form.landmark} onChange={(e) => update("landmark", e.target.value)} placeholder="Near temple, school, etc. (optional)" className="w-full border border-stone-200 px-3 py-2.5 text-sm focus:outline-none focus:border-stone-900 transition-colors" />
                 </div>
                 <div className="grid sm:grid-cols-3 gap-4">
                   <div>
@@ -167,7 +196,7 @@ export default function CheckoutPage() {
                   </div>
                   <div>
                     <label className="block text-xs tracking-widest uppercase text-stone-500 mb-1.5">PIN Code *</label>
-                    <input required value={form.postalCode} onChange={(e) => update("postalCode", e.target.value)} className="w-full border border-stone-200 px-3 py-2.5 text-sm focus:outline-none focus:border-stone-900 transition-colors" data-testid="input-postal" />
+                    <input required value={form.postalCode} onChange={(e) => update("postalCode", e.target.value)} maxLength={6} className="w-full border border-stone-200 px-3 py-2.5 text-sm focus:outline-none focus:border-stone-900 transition-colors" data-testid="input-postal" />
                   </div>
                 </div>
                 <button type="submit" className="w-full bg-stone-900 text-white py-4 text-xs tracking-widest uppercase hover:bg-stone-700 transition-colors mt-4" data-testid="button-next-payment">
@@ -179,10 +208,10 @@ export default function CheckoutPage() {
             {/* Step 2: Payment */}
             {step === "payment" && (
               <div>
-                <h2 className="text-lg font-medium text-stone-900 mb-6">Payment Method</h2>
+                <h2 className="text-lg font-medium text-stone-900 mb-2">Payment Method</h2>
+                <p className="text-sm text-stone-500 mb-6">Delivering to: {form.address}, {form.city} — {form.postalCode}</p>
 
                 <div className="space-y-3 mb-8">
-                  {/* UPI */}
                   <label className={`flex items-start gap-4 p-4 border-2 cursor-pointer transition-colors ${paymentMethod === "upi" ? "border-stone-900" : "border-stone-200 hover:border-stone-300"}`}>
                     <input type="radio" name="payment" value="upi" checked={paymentMethod === "upi"} onChange={() => setPaymentMethod("upi")} className="mt-0.5" data-testid="radio-upi" />
                     <div>
@@ -191,7 +220,6 @@ export default function CheckoutPage() {
                     </div>
                   </label>
 
-                  {/* COD */}
                   <label className={`flex items-start gap-4 p-4 border-2 cursor-pointer transition-colors ${paymentMethod === "cod" ? "border-stone-900" : "border-stone-200 hover:border-stone-300"}`}>
                     <input type="radio" name="payment" value="cod" checked={paymentMethod === "cod"} onChange={() => setPaymentMethod("cod")} className="mt-0.5" data-testid="radio-cod" />
                     <div>
@@ -201,7 +229,6 @@ export default function CheckoutPage() {
                   </label>
                 </div>
 
-                {/* UPI Details */}
                 {paymentMethod === "upi" && (
                   <div className="bg-stone-50 p-6 mb-6">
                     <p className="text-xs tracking-widest uppercase text-stone-500 mb-4">Complete Your UPI Payment</p>
@@ -211,13 +238,11 @@ export default function CheckoutPage() {
                     )}
 
                     <div className="flex flex-col sm:flex-row gap-6 items-start mb-6">
-                      {/* QR */}
                       {settings.upiQrCodeUrl && (
                         <div className="shrink-0">
                           <img src={settings.upiQrCodeUrl} alt="UPI QR Code" className="w-32 h-32 border border-stone-200" data-testid="img-upi-qr" />
                         </div>
                       )}
-
                       <div className="flex-1">
                         <p className="text-xs text-stone-500 mb-2">UPI ID</p>
                         <div className="flex items-center gap-2 bg-white border border-stone-200 px-3 py-2 mb-4">
@@ -226,7 +251,6 @@ export default function CheckoutPage() {
                             {copiedUpi ? <Check size={15} className="text-green-500" /> : <Copy size={15} />}
                           </button>
                         </div>
-
                         <a href={upiLink} className="flex items-center gap-2 w-full justify-center border border-stone-900 py-2.5 text-xs tracking-widest uppercase hover:bg-stone-900 hover:text-white transition-colors" data-testid="link-open-upi">
                           <ExternalLink size={13} /> Open UPI App
                         </a>
@@ -244,6 +268,13 @@ export default function CheckoutPage() {
                       />
                       <p className="text-xs text-stone-400 mt-1">Enter UTR after completing payment. Order will be verified and processed.</p>
                     </div>
+                  </div>
+                )}
+
+                {paymentMethod === "cod" && settings.adminPhone && (
+                  <div className="bg-amber-50 border border-amber-100 p-4 mb-6 flex items-start gap-3">
+                    <MessageCircle size={16} className="text-amber-600 mt-0.5 shrink-0" />
+                    <p className="text-xs text-amber-800">After placing your order, a WhatsApp notification will be sent to confirm your order. Please ensure your phone number is correct.</p>
                   </div>
                 )}
 

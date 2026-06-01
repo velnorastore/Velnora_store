@@ -27,7 +27,7 @@ export default function AdminOrders() {
   const [selected, setSelected] = useState<Order | null>(null);
   const [updating, setUpdating] = useState(false);
 
-  const handleLogout = async () => { await logout(); setLocation("/"); };
+  const handleLogout = () => { logout(); setLocation("/"); };
 
   const handleUpdatePayment = async (id: string, status: Order["paymentStatus"]) => {
     setUpdating(true);

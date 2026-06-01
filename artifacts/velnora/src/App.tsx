@@ -16,6 +16,7 @@ import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminProducts from "@/pages/admin/AdminProducts";
 import AdminOrders from "@/pages/admin/AdminOrders";
 import AdminSettings from "@/pages/admin/AdminSettings";
+import OrderTrackingPage from "@/pages/OrderTrackingPage";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
@@ -41,6 +42,7 @@ function Router() {
       <Route path="/product/:id" component={() => <StoreLayout><ProductPage /></StoreLayout>} />
       <Route path="/cart" component={() => <StoreLayout><CartPage /></StoreLayout>} />
       <Route path="/checkout" component={() => <StoreLayout><CheckoutPage /></StoreLayout>} />
+      <Route path="/track-order" component={() => <StoreLayout><OrderTrackingPage /></StoreLayout>} />
       <Route path="/admin" component={() => <ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
       <Route path="/admin/products" component={() => <ProtectedRoute><AdminProducts /></ProtectedRoute>} />
       <Route path="/admin/orders" component={() => <ProtectedRoute><AdminOrders /></ProtectedRoute>} />
