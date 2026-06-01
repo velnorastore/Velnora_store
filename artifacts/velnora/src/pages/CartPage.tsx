@@ -8,7 +8,7 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="pt-16 min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center max-w-sm px-4">
           <ShoppingBag size={48} className="mx-auto text-stone-200 mb-6" />
           <h2 className="text-2xl font-light text-stone-900 mb-3">Your cart is empty</h2>
@@ -24,7 +24,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div className="min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex items-center justify-between mb-8">
           <h1 className="text-3xl font-light text-stone-900">Shopping Cart</h1>

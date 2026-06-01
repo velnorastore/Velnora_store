@@ -79,7 +79,7 @@ export default function OrderTrackingPage() {
   const isCancelled = order?.orderStatus === "cancelled";
 
   return (
-    <div className="pt-16 min-h-screen bg-stone-50">
+    <div className="min-h-screen bg-stone-50">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12">
         <button onClick={() => setLocation("/")} className="flex items-center gap-2 text-stone-400 hover:text-stone-900 text-xs tracking-widest uppercase mb-8 transition-colors">
           <ArrowLeft size={14} /> Back to Home

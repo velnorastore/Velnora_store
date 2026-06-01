@@ -63,6 +63,15 @@ export interface PromoCode {
   createdAt: number;
 }
 
+export interface Banner {
+  id: string;
+  imageUrl: string;
+  title: string;
+  subtitle: string;
+  tagline: string;
+  link: string;
+}
+
 export interface SiteSettings {
   upiId: string;
   upiQrCodeUrl: string;
@@ -70,22 +79,17 @@ export interface SiteSettings {
   whatsappNumber: string;
   adminPhone: string;
   email: string;
+  announcementText: string;
+  announcementEnabled: boolean;
   heroTitle: string;
   heroSubtitle: string;
+  heroTagline: string;
   heroImage: string;
   brandStory: string;
   footerText: string;
   contactAddress: string;
   banners: Banner[];
   featuredProductIds: string[];
-}
-
-export interface Banner {
-  id: string;
-  imageUrl: string;
-  title: string;
-  subtitle: string;
-  link: string;
 }
 
 export interface HomepageContent {

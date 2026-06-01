@@ -126,7 +126,7 @@ export default function CheckoutPage() {
 
   if (items.length === 0 && step !== "confirmation") {
     return (
-      <div className="pt-16 min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <ShoppingBag size={48} className="mx-auto text-stone-200 mb-4" />
           <p className="text-stone-500 mb-4">Your cart is empty.</p>
@@ -138,7 +138,7 @@ export default function CheckoutPage() {
 
   if (step === "confirmation") {
     return (
-      <div className="pt-16 min-h-screen flex items-center justify-center px-4">
+      <div className="min-h-screen flex items-center justify-center px-4">
         <div className="text-center max-w-md">
           <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
             <Check size={28} className="text-green-600" />
@@ -174,7 +174,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div className="min-h-screen">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {/* Steps */}
         <div className="flex items-center gap-4 mb-10">

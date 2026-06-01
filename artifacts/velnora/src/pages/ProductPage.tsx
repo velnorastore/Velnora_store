@@ -23,7 +23,7 @@ export default function ProductPage() {
 
   if (loading) {
     return (
-      <div className="pt-16 min-h-screen">
+      <div className="min-h-screen">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="grid md:grid-cols-2 gap-12">
             <div className="animate-pulse bg-stone-100 aspect-[3/4]" />
@@ -40,7 +40,7 @@ export default function ProductPage() {
 
   if (!product) {
     return (
-      <div className="pt-16 min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <p className="text-stone-500">Product not found.</p>
           <button onClick={() => setLocation("/shop")} className="mt-4 text-xs tracking-widest uppercase underline">Back to Shop</button>
@@ -68,7 +68,7 @@ export default function ProductPage() {
   };
 
   return (
-    <div className="pt-16">
+    <div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
         <div className="flex items-center gap-2 text-xs text-stone-400 mb-8">

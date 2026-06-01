@@ -2,14 +2,8 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowRight, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useProducts } from "@/hooks/useProducts";
-import { useSettings } from "@/hooks/useSettings";
+import { useSettings, DEFAULT_BANNERS } from "@/hooks/useSettings";
 import ProductCard from "@/components/ProductCard";
-
-const HERO_IMAGES = [
-  "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80",
-  "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=80",
-  "https://images.unsplash.com/photo-1445205170230-053b83016050?w=1600&q=80",
-];
 
 const TESTIMONIALS = [
   { id: "1", name: "Priya M.", location: "Mumbai", review: "Absolutely stunning quality. The fabric feels incredibly luxurious and the cut is perfect.", rating: 5 },
@@ -24,34 +18,40 @@ export default function HomePage() {
   const { products: bestSellers } = useProducts({ bestSeller: true });
   const [heroIdx, setHeroIdx] = useState(0);
 
+  const slides = settings.banners && settings.banners.length > 0 ? settings.banners : DEFAULT_BANNERS;
+
   useEffect(() => {
-    const t = setInterval(() => setHeroIdx((i) => (i + 1) % HERO_IMAGES.length), 5000);
+    const t = setInterval(() => setHeroIdx((i) => (i + 1) % slides.length), 5000);
     return () => clearInterval(t);
-  }, []);
+  }, [slides.length]);
+
+  const currentSlide = slides[heroIdx] ?? slides[0];
 
   return (
-    <div className="pt-16">
+    <div>
       {/* Hero */}
       <section className="relative h-[90vh] overflow-hidden" data-testid="section-hero">
-        {HERO_IMAGES.map((img, i) => (
+        {slides.map((slide, i) => (
           <div
-            key={img}
+            key={slide.id}
             className={`absolute inset-0 transition-opacity duration-1000 ${i === heroIdx ? "opacity-100" : "opacity-0"}`}
           >
-            <img src={img} alt="Hero" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-black/30" />
+            <img src={slide.imageUrl} alt={slide.title} className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-black/35" />
           </div>
         ))}
 
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white z-10 px-4">
-          <p className="text-xs tracking-[0.4em] uppercase mb-4 opacity-80">New Collection 2024</p>
+          {currentSlide.tagline && (
+            <p className="text-xs tracking-[0.4em] uppercase mb-4 opacity-80">{currentSlide.tagline}</p>
+          )}
           <h1 className="text-5xl md:text-7xl font-light leading-tight mb-6">
-            {settings.heroTitle || "Elevate Your Style"}
+            {currentSlide.title}
           </h1>
           <p className="text-lg md:text-xl font-light max-w-lg opacity-90 mb-10">
-            {settings.heroSubtitle || "Discover curated luxury fashion crafted for the discerning few"}
+            {currentSlide.subtitle}
           </p>
-          <Link href="/shop">
+          <Link href={currentSlide.link || "/shop"}>
             <button className="border border-white px-10 py-3.5 text-xs tracking-widest uppercase hover:bg-white hover:text-stone-900 transition-all duration-300" data-testid="button-hero-shop">
               Shop Now
             </button>
@@ -60,15 +60,15 @@ export default function HomePage() {
 
         {/* Dots */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-          {HERO_IMAGES.map((_, i) => (
-            <button key={i} onClick={() => setHeroIdx(i)} className={`w-1.5 h-1.5 rounded-full transition-all ${i === heroIdx ? "bg-white w-4" : "bg-white/50"}`} />
+          {slides.map((_, i) => (
+            <button key={i} onClick={() => setHeroIdx(i)} className={`h-1.5 rounded-full transition-all ${i === heroIdx ? "bg-white w-6" : "bg-white/50 w-1.5"}`} />
           ))}
         </div>
 
-        <button onClick={() => setHeroIdx((i) => (i - 1 + HERO_IMAGES.length) % HERO_IMAGES.length)} className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-2 bg-white/20 hover:bg-white/40 transition-colors text-white rounded-full">
+        <button onClick={() => setHeroIdx((i) => (i - 1 + slides.length) % slides.length)} className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-2 bg-white/20 hover:bg-white/40 transition-colors text-white rounded-full">
           <ChevronLeft size={20} />
         </button>
-        <button onClick={() => setHeroIdx((i) => (i + 1) % HERO_IMAGES.length)} className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-2 bg-white/20 hover:bg-white/40 transition-colors text-white rounded-full">
+        <button onClick={() => setHeroIdx((i) => (i + 1) % slides.length)} className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-2 bg-white/20 hover:bg-white/40 transition-colors text-white rounded-full">
           <ChevronRight size={20} />
         </button>
       </section>

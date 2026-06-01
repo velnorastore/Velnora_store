@@ -58,7 +58,7 @@ export default function ShopPage() {
   const pageTitle = filterParam === "new" ? "New Arrivals" : filterParam === "best" ? "Best Sellers" : filterParam === "featured" ? "Featured" : "Shop All";
 
   return (
-    <div className="pt-16 min-h-screen">
+    <div className="min-h-screen">
       {/* Header */}
       <div className="bg-stone-50 py-12 text-center">
         <p className="text-xs tracking-widest uppercase text-stone-400 mb-2">Explore</p>
