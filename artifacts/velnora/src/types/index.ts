@@ -33,6 +33,8 @@ export interface Order {
   state: string;
   postalCode: string;
   items: CartItem[];
+  subtotal: number;
+  shippingFee: number;
   total: number;
   discountAmount?: number;
   promoCode?: string;
@@ -73,34 +75,64 @@ export interface Banner {
 }
 
 export interface SiteSettings {
-  upiId: string;
-  upiQrCodeUrl: string;
-  paymentInstructions: string;
-  whatsappNumber: string;
-  adminPhone: string;
-  email: string;
+  // Announcement
   announcementText: string;
   announcementEnabled: boolean;
+
+  // Hero banners (slideshow)
+  banners: Banner[];
+
+  // Homepage sections visibility
+  showFeaturedProducts: boolean;
+  showNewArrivals: boolean;
+  showBestSellers: boolean;
+  showBrandStory: boolean;
+  showTestimonials: boolean;
+  showNewsletter: boolean;
+
+  // Featured products (curated list)
+  featuredProductIds: string[];
+
+  // Hero (legacy fields kept for compatibility)
   heroTitle: string;
   heroSubtitle: string;
   heroTagline: string;
   heroImage: string;
+
+  // Shipping
+  shippingFee: number;
+  freeShippingThreshold: number;
+
+  // Payment
+  upiId: string;
+  upiQrCodeUrl: string;
+  paymentInstructions: string;
+
+  // Contact & notifications
+  whatsappNumber: string;
+  adminPhone: string;
+  email: string;
+  contactAddress: string;
+
+  // Social media
+  socialInstagram: string;
+  socialFacebook: string;
+  socialTwitter: string;
+  socialYoutube: string;
+  socialPinterest: string;
+
+  // Policies
+  returnPolicy: string;
+  shippingPolicy: string;
+  privacyPolicy: string;
+
+  // SEO
+  seoTitle: string;
+  seoDescription: string;
+
+  // Brand / footer
   brandStory: string;
   footerText: string;
-  contactAddress: string;
-  banners: Banner[];
-  featuredProductIds: string[];
-}
-
-export interface HomepageContent {
-  heroTitle: string;
-  heroSubtitle: string;
-  heroImage: string;
-  heroCtaText: string;
-  brandStory: string;
-  testimonials: Testimonial[];
-  banners: Banner[];
-  featuredProductIds: string[];
 }
 
 export interface Testimonial {
