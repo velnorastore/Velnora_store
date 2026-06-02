@@ -30,6 +30,12 @@ export const DEFAULT_BANNERS = [
   },
 ];
 
+export const DEFAULT_TESTIMONIALS = [
+  { id: "t1", name: "Priya M.", location: "Mumbai", review: "Absolutely stunning quality. The fabric feels incredibly luxurious and the cut is perfect.", rating: 5 },
+  { id: "t2", name: "Aisha K.", location: "Delhi", review: "VELNORA has redefined my wardrobe. Every piece I've ordered has exceeded my expectations.", rating: 5 },
+  { id: "t3", name: "Riya S.", location: "Bengaluru", review: "Exceptional attention to detail. This is what true luxury fashion feels like.", rating: 5 },
+];
+
 export const DEFAULT_SETTINGS: SiteSettings = {
   announcementText: "Free shipping on all orders above ₹999 · Use code WELCOME10 for 10% off",
   announcementEnabled: false,
@@ -66,6 +72,17 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   sectionNewsletterTitle: "Join the VELNORA Circle",
   sectionNewsletterBody: "Be the first to know about new arrivals, exclusive offers, and style inspiration.",
   sectionCategoryTitle: "Shop by Category",
+
+  trustItem2: "7-Day Easy Returns",
+  trustItem3: "100% Authentic",
+  trustItem4: "Secure Payments",
+
+  productTrust1: "Free Delivery",
+  productTrust2: "Easy Returns",
+  productTrust3: "Secure Payment",
+  productTrust4: "Authentic",
+
+  testimonials: [],
 
   shippingFee: 99,
   freeShippingThreshold: 999,

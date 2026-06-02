@@ -4,22 +4,24 @@ import { Link, useLocation } from "wouter";
 import {
   LayoutDashboard, Package, ShoppingCart, Settings, LogOut,
   Upload, Check, Bell, Tag, Plus, Trash2, Pencil, X,
-  Image as ImageIcon, ToggleLeft, ToggleRight, GripVertical,
+  Image as ImageIcon, ToggleLeft, ToggleRight,
   Truck, Globe, FileText, Search, Instagram, Facebook,
-  Twitter, Youtube, Type, ChevronDown, ChevronRight as ChevronRightIcon,
+  Twitter, Youtube, ChevronDown, ChevronRight as ChevronRightIcon,
+  Shield, RotateCcw, MessageSquare, Star,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSettings, saveSettings } from "@/hooks/useSettings";
 import { useProducts } from "@/hooks/useProducts";
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { storage } from "@/lib/firebase";
-import type { SiteSettings, Banner } from "@/types";
+import type { SiteSettings, Banner, Testimonial } from "@/types";
 
 const SIDEBAR = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
   { href: "/admin/promo-codes", label: "Promo Codes", icon: Tag },
+  { href: "/admin/reviews", label: "Reviews", icon: MessageSquare },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
@@ -90,6 +92,33 @@ export default function AdminSettings() {
   const bannerImgRef = useRef<HTMLInputElement>(null);
 
   const [productSearch, setProductSearch] = useState("");
+
+  // Testimonials CRUD
+  const EMPTY_TESTIMONIAL: Omit<Testimonial, "id"> = { name: "", location: "", review: "", rating: 5 };
+  const [testimonialForm, setTestimonialForm] = useState<Omit<Testimonial, "id">>(EMPTY_TESTIMONIAL);
+  const [editTestimonialId, setEditTestimonialId] = useState<string | null>(null);
+  const [showTestimonialModal, setShowTestimonialModal] = useState(false);
+
+  const openAddTestimonial = () => { setEditTestimonialId(null); setTestimonialForm(EMPTY_TESTIMONIAL); setShowTestimonialModal(true); };
+  const openEditTestimonial = (t: Testimonial) => {
+    setEditTestimonialId(t.id);
+    setTestimonialForm({ name: t.name, location: t.location, review: t.review, rating: t.rating });
+    setShowTestimonialModal(true);
+  };
+  const handleSaveTestimonial = () => {
+    if (!testimonialForm.name.trim() || !testimonialForm.review.trim()) return;
+    const testimonials: Testimonial[] = [...((form.testimonials as Testimonial[]) || [])];
+    if (editTestimonialId) {
+      const idx = testimonials.findIndex((t) => t.id === editTestimonialId);
+      if (idx !== -1) testimonials[idx] = { id: editTestimonialId, ...testimonialForm };
+    } else {
+      testimonials.push({ id: `t-${Date.now()}`, ...testimonialForm });
+    }
+    update("testimonials", testimonials);
+    setShowTestimonialModal(false);
+  };
+  const handleDeleteTestimonial = (id: string) =>
+    update("testimonials", ((form.testimonials as Testimonial[]) || []).filter((t) => t.id !== id));
 
   useEffect(() => { if (!loading) setForm(settings); }, [loading, settings]);
 
@@ -411,6 +440,90 @@ export default function AdminSettings() {
                     </Field>
                   </div>
                 </div>
+
+                {/* Trust Strip */}
+                <div className="border-t border-stone-50 pt-4">
+                  <p className="text-[10px] tracking-widests uppercase text-stone-400 mb-1 font-medium">Trust Strip (below hero)</p>
+                  <p className="text-xs text-stone-400 mb-3 bg-stone-50 px-3 py-1.5">4 badges shown in the dark bar below the hero. The first badge is auto-generated from your free-shipping threshold.</p>
+                  <div className="grid sm:grid-cols-3 gap-3">
+                    <Field label="Badge 2">
+                      <input value={form.trustItem2 || ""} onChange={(e) => update("trustItem2", e.target.value)} placeholder="7-Day Easy Returns" className={inputCls} />
+                    </Field>
+                    <Field label="Badge 3">
+                      <input value={form.trustItem3 || ""} onChange={(e) => update("trustItem3", e.target.value)} placeholder="100% Authentic" className={inputCls} />
+                    </Field>
+                    <Field label="Badge 4">
+                      <input value={form.trustItem4 || ""} onChange={(e) => update("trustItem4", e.target.value)} placeholder="Secure Payments" className={inputCls} />
+                    </Field>
+                  </div>
+                </div>
+
+                {/* Product page trust badges */}
+                <div className="border-t border-stone-50 pt-4">
+                  <p className="text-[10px] tracking-widests uppercase text-stone-400 mb-1 font-medium">Product Page Trust Badges</p>
+                  <p className="text-xs text-stone-400 mb-3 bg-stone-50 px-3 py-1.5">4 short labels shown under the Add to Cart button on every product page.</p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {([
+                      { key: "productTrust1" as keyof SiteSettings, label: "Badge 1", icon: Truck, placeholder: "Free Delivery" },
+                      { key: "productTrust2" as keyof SiteSettings, label: "Badge 2", icon: RotateCcw, placeholder: "Easy Returns" },
+                      { key: "productTrust3" as keyof SiteSettings, label: "Badge 3", icon: Shield, placeholder: "Secure Payment" },
+                      { key: "productTrust4" as keyof SiteSettings, label: "Badge 4", icon: Check, placeholder: "Authentic" },
+                    ]).map(({ key, label, icon: Icon, placeholder }) => (
+                      <Field key={key} label={label}>
+                        <div className="relative">
+                          <Icon size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-stone-300 pointer-events-none" />
+                          <input value={(form[key] as string) || ""} onChange={(e) => update(key, e.target.value)} placeholder={placeholder} className="w-full border border-stone-200 pl-7 pr-2 py-2.5 text-sm focus:outline-none focus:border-stone-900 transition-colors" />
+                        </div>
+                      </Field>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </SectionCard>
+
+            {/* ── 3b. Manage Testimonials ── */}
+            <SectionCard
+              title="Manage Testimonials"
+              description={`Curated quotes shown in the Testimonials section on the homepage. ${((form.testimonials as Testimonial[]) || []).length > 0 ? `${((form.testimonials as Testimonial[]) || []).length} testimonials.` : "Using built-in defaults."}`}
+              defaultOpen={false}
+            >
+              <div className="pt-4">
+                <div className="flex justify-between items-center mb-4">
+                  <p className="text-xs text-stone-500">Add 3–6 testimonials for best display.</p>
+                  <button onClick={openAddTestimonial} className="flex items-center gap-1.5 text-xs bg-stone-900 text-white px-3 py-2 hover:bg-stone-700 transition-colors">
+                    <Plus size={13} /> Add Testimonial
+                  </button>
+                </div>
+
+                {((form.testimonials as Testimonial[]) || []).length === 0 ? (
+                  <div className="bg-stone-50 border border-stone-100 p-4 text-center">
+                    <Star size={20} className="mx-auto text-stone-200 mb-2" />
+                    <p className="text-xs text-stone-400">No custom testimonials — the built-in defaults are displayed.</p>
+                    <p className="text-xs text-stone-400 mt-1">Add at least one to override them.</p>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    {((form.testimonials as Testimonial[]) || []).map((t) => (
+                      <div key={t.id} className="flex items-start gap-3 bg-stone-50 p-3 border border-stone-100">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1">
+                            <p className="text-sm font-medium text-stone-900">{t.name}</p>
+                            {t.location && <span className="text-xs text-stone-400">· {t.location}</span>}
+                            <div className="flex gap-0.5 ml-1">
+                              {[1,2,3,4,5].map((s) => <Star key={s} size={10} fill={t.rating >= s ? "currentColor" : "none"} className={t.rating >= s ? "text-amber-400" : "text-stone-200"} />)}
+                            </div>
+                          </div>
+                          <p className="text-xs text-stone-500 line-clamp-2 italic">"{t.review}"</p>
+                        </div>
+                        <div className="flex gap-1 shrink-0">
+                          <button onClick={() => openEditTestimonial(t)} className="p-1.5 border border-stone-200 text-stone-500 hover:border-stone-900 hover:text-stone-900 transition-colors"><Pencil size={12} /></button>
+                          <button onClick={() => handleDeleteTestimonial(t.id)} className="p-1.5 border border-stone-200 text-stone-400 hover:border-red-500 hover:text-red-500 transition-colors"><Trash2 size={12} /></button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <p className="text-xs text-stone-400 mt-3 bg-amber-50 px-3 py-2">Remember to click "Save Changes" after editing testimonials.</p>
               </div>
             </SectionCard>
 
@@ -651,6 +764,51 @@ export default function AdminSettings() {
               <button onClick={handleSaveBanner} disabled={!bannerForm.title.trim()}
                 className="flex-1 bg-stone-900 text-white py-3 text-xs tracking-widests uppercase hover:bg-stone-700 disabled:opacity-50 flex items-center justify-center gap-2">
                 <Check size={14} /> {editBannerId ? "Update Slide" : "Add Slide"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Testimonial Modal ── */}
+      {showTestimonialModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+          <div className="bg-white w-full max-w-md shadow-2xl">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-stone-100">
+              <h2 className="text-sm font-medium text-stone-900">{editTestimonialId ? "Edit Testimonial" : "Add Testimonial"}</h2>
+              <button onClick={() => setShowTestimonialModal(false)} className="text-stone-400 hover:text-stone-900"><X size={18} /></button>
+            </div>
+
+            <div className="px-6 py-5 space-y-4">
+              <div>
+                <label className="block text-xs tracking-widests uppercase text-stone-500 mb-1.5">Customer Name *</label>
+                <input value={testimonialForm.name} onChange={(e) => setTestimonialForm((f) => ({ ...f, name: e.target.value }))} placeholder="e.g. Priya M." className={inputCls} />
+              </div>
+              <div>
+                <label className="block text-xs tracking-widests uppercase text-stone-500 mb-1.5">Location</label>
+                <input value={testimonialForm.location} onChange={(e) => setTestimonialForm((f) => ({ ...f, location: e.target.value }))} placeholder="e.g. Mumbai" className={inputCls} />
+              </div>
+              <div>
+                <label className="block text-xs tracking-widests uppercase text-stone-500 mb-1.5">Star Rating</label>
+                <div className="flex gap-1">
+                  {[1,2,3,4,5].map((s) => (
+                    <button key={s} type="button" onClick={() => setTestimonialForm((f) => ({ ...f, rating: s }))} className="transition-colors">
+                      <Star size={22} fill={testimonialForm.rating >= s ? "currentColor" : "none"} className={testimonialForm.rating >= s ? "text-amber-400" : "text-stone-200"} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs tracking-widests uppercase text-stone-500 mb-1.5">Review Text *</label>
+                <textarea value={testimonialForm.review} onChange={(e) => setTestimonialForm((f) => ({ ...f, review: e.target.value }))} rows={3} placeholder="What the customer said about VELNORA..." className={textareaCls} />
+              </div>
+            </div>
+
+            <div className="flex gap-3 px-6 py-4 border-t border-stone-100">
+              <button onClick={() => setShowTestimonialModal(false)} className="flex-1 border border-stone-200 py-3 text-xs tracking-widests uppercase hover:border-stone-900 transition-colors">Cancel</button>
+              <button onClick={handleSaveTestimonial} disabled={!testimonialForm.name.trim() || !testimonialForm.review.trim()}
+                className="flex-1 bg-stone-900 text-white py-3 text-xs tracking-widests uppercase hover:bg-stone-700 disabled:opacity-50 flex items-center justify-center gap-2">
+                <Check size={14} /> {editTestimonialId ? "Update" : "Add Testimonial"}
               </button>
             </div>
           </div>

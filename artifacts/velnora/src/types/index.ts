@@ -74,6 +74,25 @@ export interface Banner {
   link: string;
 }
 
+export interface Testimonial {
+  id: string;
+  name: string;
+  location: string;
+  review: string;
+  rating: number;
+}
+
+export interface Review {
+  id: string;
+  productId: string;
+  productName: string;
+  customerName: string;
+  rating: number;
+  comment: string;
+  createdAt: number;
+  approved: boolean;
+}
+
 export interface SiteSettings {
   // Announcement
   announcementText: string;
@@ -117,6 +136,20 @@ export interface SiteSettings {
   sectionNewsletterBody: string;
   sectionCategoryTitle: string;
 
+  // Trust strip (homepage bar below hero)
+  trustItem2: string;
+  trustItem3: string;
+  trustItem4: string;
+
+  // Product page trust badges (under add-to-cart)
+  productTrust1: string;
+  productTrust2: string;
+  productTrust3: string;
+  productTrust4: string;
+
+  // Curated testimonials (admin-managed, shown on homepage)
+  testimonials: Testimonial[];
+
   // Shipping
   shippingFee: number;
   freeShippingThreshold: number;
@@ -152,12 +185,4 @@ export interface SiteSettings {
   brandStory: string;
   footerText: string;
   footerTagline: string;
-}
-
-export interface Testimonial {
-  id: string;
-  name: string;
-  review: string;
-  rating: number;
-  location?: string;
 }

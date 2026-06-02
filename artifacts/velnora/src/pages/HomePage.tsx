@@ -2,14 +2,8 @@ import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { ArrowRight, ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useProducts } from "@/hooks/useProducts";
-import { useSettings, DEFAULT_BANNERS } from "@/hooks/useSettings";
+import { useSettings, DEFAULT_BANNERS, DEFAULT_TESTIMONIALS } from "@/hooks/useSettings";
 import ProductCard from "@/components/ProductCard";
-
-const TESTIMONIALS = [
-  { id: "1", name: "Priya M.", location: "Mumbai", review: "Absolutely stunning quality. The fabric feels incredibly luxurious and the cut is perfect.", rating: 5 },
-  { id: "2", name: "Aisha K.", location: "Delhi", review: "VELNORA has redefined my wardrobe. Every piece I've ordered has exceeded my expectations.", rating: 5 },
-  { id: "3", name: "Riya S.", location: "Bengaluru", review: "Exceptional attention to detail. This is what true luxury fashion feels like.", rating: 5 },
-];
 
 export default function HomePage() {
   const { settings } = useSettings();
@@ -37,6 +31,11 @@ export default function HomePage() {
           .filter(Boolean) as typeof allProducts
       : featured;
 
+  const testimonials =
+    settings.testimonials && settings.testimonials.length > 0
+      ? settings.testimonials
+      : DEFAULT_TESTIMONIALS;
+
   useEffect(() => {
     const t = setInterval(() => setHeroIdx((i) => (i + 1) % slides.length), 5500);
     return () => clearInterval(t);
@@ -51,10 +50,10 @@ export default function HomePage() {
         {slides.map((slide, i) => (
           <div
             key={slide.id}
-            className={`absolute inset-0 transition-opacity duration-1200 ${i === heroIdx ? "opacity-100" : "opacity-0"}`}
+            className={`absolute inset-0 transition-opacity duration-1000 ${i === heroIdx ? "opacity-100" : "opacity-0"}`}
           >
             <img src={slide.imageUrl} alt={slide.title} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/30 to-black/50" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/30 to-black/55" />
           </div>
         ))}
 
@@ -71,7 +70,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Dot indicators */}
+        {/* Dots */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-10">
           {slides.map((_, i) => (
             <button
@@ -95,13 +94,6 @@ export default function HomePage() {
         >
           <ChevronRight size={18} />
         </button>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 right-8 z-10 hidden md:flex flex-col items-center gap-2">
-          <div className="w-px h-12 bg-white/30 relative overflow-hidden">
-            <div className="absolute top-0 w-full bg-white/80 animate-bounce" style={{ height: "30%" }} />
-          </div>
-        </div>
       </section>
 
       {/* ── Trust Strip ── */}
@@ -111,9 +103,9 @@ export default function HomePage() {
             <span className="flex items-center gap-2 opacity-80">
               <span>●</span> Free Shipping Above ₹{settings.freeShippingThreshold.toLocaleString("en-IN")}
             </span>
-            <span className="flex items-center gap-2 opacity-80"><span>●</span> 7-Day Easy Returns</span>
-            <span className="flex items-center gap-2 opacity-80"><span>●</span> 100% Authentic</span>
-            <span className="flex items-center gap-2 opacity-80"><span>●</span> Secure Payments</span>
+            <span className="flex items-center gap-2 opacity-80"><span>●</span> {settings.trustItem2}</span>
+            <span className="flex items-center gap-2 opacity-80"><span>●</span> {settings.trustItem3}</span>
+            <span className="flex items-center gap-2 opacity-80"><span>●</span> {settings.trustItem4}</span>
           </div>
         </div>
       </section>
@@ -133,7 +125,7 @@ export default function HomePage() {
             ].map((cat) => (
               <Link key={cat.cat} href={`/shop?category=${cat.cat}`}>
                 <div className="relative overflow-hidden aspect-[3/4] group cursor-pointer">
-                  <img src={cat.img} alt={cat.label} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-107" />
+                  <img src={cat.img} alt={cat.label} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-colors" />
                   <div className="absolute inset-0 flex items-end p-5">
                     <div>
@@ -178,7 +170,7 @@ export default function HomePage() {
               <div>
                 <p className="text-xs tracking-widest uppercase text-stone-400 mb-4">{settings.sectionBrandTagline}</p>
                 <h2 className="text-3xl md:text-4xl font-light leading-relaxed mb-6">{settings.sectionBrandTitle}</h2>
-                <p className="text-stone-300 leading-relaxed mb-8">{settings.brandStory}</p>
+                <p className="text-stone-300 leading-relaxed mb-6">{settings.brandStory}</p>
                 <p className="text-stone-400 text-sm mb-8">{settings.sectionBrandSubtitle}</p>
                 <Link href="/shop">
                   <button className="border border-white/60 px-8 py-3 text-xs tracking-widest uppercase hover:bg-white hover:text-stone-900 transition-all">
@@ -192,7 +184,6 @@ export default function HomePage() {
                   alt="Brand Story"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-black/10" />
               </div>
             </div>
           </div>
@@ -244,7 +235,7 @@ export default function HomePage() {
       )}
 
       {/* ── Testimonials ── */}
-      {settings.showTestimonials !== false && (
+      {settings.showTestimonials !== false && testimonials.length > 0 && (
         <section className="py-20 bg-stone-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
@@ -252,7 +243,7 @@ export default function HomePage() {
               <h2 className="text-3xl font-light text-stone-900">{settings.sectionTestimonialsTitle}</h2>
             </div>
             <div className="grid md:grid-cols-3 gap-6">
-              {TESTIMONIALS.map((t) => (
+              {testimonials.map((t) => (
                 <div key={t.id} className="bg-white p-8 border border-stone-100 hover:border-stone-200 hover:shadow-sm transition-all">
                   <div className="flex gap-1 mb-5">
                     {[...Array(t.rating)].map((_, i) => <Star key={i} size={12} fill="currentColor" className="text-amber-400" />)}
@@ -284,7 +275,7 @@ export default function HomePage() {
               />
               <button
                 type="submit"
-                className="bg-white text-stone-900 px-6 py-3.5 text-xs tracking-widests uppercase font-medium hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
+                className="bg-white text-stone-900 px-6 py-3.5 text-xs tracking-widest uppercase font-medium hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
               >
                 Subscribe
               </button>
