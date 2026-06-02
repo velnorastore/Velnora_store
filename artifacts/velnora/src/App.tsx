@@ -18,11 +18,10 @@ import AdminOrders from "@/pages/admin/AdminOrders";
 import AdminSettings from "@/pages/admin/AdminSettings";
 import AdminPromoCodes from "@/pages/admin/AdminPromoCodes";
 import OrderTrackingPage from "@/pages/OrderTrackingPage";
+import PolicyPage from "@/pages/PolicyPage";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient();
-
-const isAdminPath = (path: string) => path.startsWith("/admin");
 
 function StoreLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -44,6 +43,7 @@ function Router() {
       <Route path="/cart" component={() => <StoreLayout><CartPage /></StoreLayout>} />
       <Route path="/checkout" component={() => <StoreLayout><CheckoutPage /></StoreLayout>} />
       <Route path="/track-order" component={() => <StoreLayout><OrderTrackingPage /></StoreLayout>} />
+      <Route path="/policy/:slug" component={() => <StoreLayout><PolicyPage /></StoreLayout>} />
       <Route path="/admin" component={() => <ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
       <Route path="/admin/products" component={() => <ProtectedRoute><AdminProducts /></ProtectedRoute>} />
       <Route path="/admin/orders" component={() => <ProtectedRoute><AdminOrders /></ProtectedRoute>} />
