@@ -49,6 +49,23 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   heroSubtitle: "Discover curated luxury fashion crafted for the discerning few",
   heroTagline: "New Collection 2024",
   heroImage: "",
+  heroCta: "Shop Now",
+
+  sectionFeaturedTagline: "Curated for You",
+  sectionFeaturedTitle: "Featured Pieces",
+  sectionNewArrivalsTagline: "Just In",
+  sectionNewArrivalsTitle: "New Arrivals",
+  sectionBestSellersTagline: "Customer Favourites",
+  sectionBestSellersTitle: "Best Sellers",
+  sectionBrandTagline: "Our Story",
+  sectionBrandTitle: "Crafted with Purpose, Worn with Pride",
+  sectionBrandSubtitle: "Explore the collection and find pieces that speak to your soul.",
+  sectionTestimonialsTagline: "Reviews",
+  sectionTestimonialsTitle: "What Our Customers Say",
+  sectionNewsletterTagline: "Stay Connected",
+  sectionNewsletterTitle: "Join the VELNORA Circle",
+  sectionNewsletterBody: "Be the first to know about new arrivals, exclusive offers, and style inspiration.",
+  sectionCategoryTitle: "Shop by Category",
 
   shippingFee: 99,
   freeShippingThreshold: 999,
@@ -77,6 +94,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 
   brandStory: "VELNORA was born from a passion for timeless elegance and modern sophistication. Each piece in our collection is thoughtfully curated to reflect the highest standards of luxury fashion.",
   footerText: "© 2024 VELNORA. All rights reserved.",
+  footerTagline: "Luxury fashion for the discerning few. Curated with care, crafted with purpose.",
 };
 
 export function useSettings() {

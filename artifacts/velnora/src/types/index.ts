@@ -75,41 +75,83 @@ export interface Banner {
 }
 
 export interface SiteSettings {
+  // Announcement
   announcementText: string;
   announcementEnabled: boolean;
+
+  // Hero banners
   banners: Banner[];
+
+  // Homepage section toggles
   showFeaturedProducts: boolean;
   showNewArrivals: boolean;
   showBestSellers: boolean;
   showBrandStory: boolean;
   showTestimonials: boolean;
   showNewsletter: boolean;
+
+  // Featured products picker
   featuredProductIds: string[];
+
+  // Legacy single hero fields
   heroTitle: string;
   heroSubtitle: string;
   heroTagline: string;
   heroImage: string;
+  heroCta: string;
+
+  // Editable homepage section texts
+  sectionFeaturedTagline: string;
+  sectionFeaturedTitle: string;
+  sectionNewArrivalsTagline: string;
+  sectionNewArrivalsTitle: string;
+  sectionBestSellersTagline: string;
+  sectionBestSellersTitle: string;
+  sectionBrandTagline: string;
+  sectionBrandTitle: string;
+  sectionBrandSubtitle: string;
+  sectionTestimonialsTagline: string;
+  sectionTestimonialsTitle: string;
+  sectionNewsletterTagline: string;
+  sectionNewsletterTitle: string;
+  sectionNewsletterBody: string;
+  sectionCategoryTitle: string;
+
+  // Shipping
   shippingFee: number;
   freeShippingThreshold: number;
+
+  // Payment
   upiId: string;
   upiQrCodeUrl: string;
   paymentInstructions: string;
+
+  // Contact
   whatsappNumber: string;
   adminPhone: string;
   email: string;
   contactAddress: string;
+
+  // Social
   socialInstagram: string;
   socialFacebook: string;
   socialTwitter: string;
   socialYoutube: string;
   socialPinterest: string;
+
+  // Policies
   returnPolicy: string;
   shippingPolicy: string;
   privacyPolicy: string;
+
+  // SEO
   seoTitle: string;
   seoDescription: string;
+
+  // Brand & Footer
   brandStory: string;
   footerText: string;
+  footerTagline: string;
 }
 
 export interface Testimonial {

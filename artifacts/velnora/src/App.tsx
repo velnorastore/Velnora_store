@@ -6,6 +6,7 @@ import { CartProvider } from "@/contexts/CartContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AdminButton from "@/components/AdminButton";
+import BackToTop from "@/components/BackToTop";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import HomePage from "@/pages/HomePage";
 import ShopPage from "@/pages/ShopPage";
@@ -18,6 +19,7 @@ import AdminOrders from "@/pages/admin/AdminOrders";
 import AdminSettings from "@/pages/admin/AdminSettings";
 import AdminPromoCodes from "@/pages/admin/AdminPromoCodes";
 import OrderTrackingPage from "@/pages/OrderTrackingPage";
+import OrderReceiptPage from "@/pages/OrderReceiptPage";
 import PolicyPage from "@/pages/PolicyPage";
 import NotFound from "@/pages/not-found";
 
@@ -30,6 +32,7 @@ function StoreLayout({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
       <Footer />
       <AdminButton />
+      <BackToTop />
     </div>
   );
 }
@@ -43,6 +46,7 @@ function Router() {
       <Route path="/cart" component={() => <StoreLayout><CartPage /></StoreLayout>} />
       <Route path="/checkout" component={() => <StoreLayout><CheckoutPage /></StoreLayout>} />
       <Route path="/track-order" component={() => <StoreLayout><OrderTrackingPage /></StoreLayout>} />
+      <Route path="/order-receipt" component={() => <StoreLayout><OrderReceiptPage /></StoreLayout>} />
       <Route path="/policy/:slug" component={() => <StoreLayout><PolicyPage /></StoreLayout>} />
       <Route path="/admin" component={() => <ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
       <Route path="/admin/products" component={() => <ProtectedRoute><AdminProducts /></ProtectedRoute>} />
