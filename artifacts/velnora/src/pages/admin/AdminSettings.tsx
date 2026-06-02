@@ -288,12 +288,26 @@ export default function AdminSettings() {
             {/* ── 3. Edit Homepage Texts ── */}
             <SectionCard title="Edit Homepage Texts" description="Edit section headings, taglines, and body copy shown across the storefront homepage.">
               <div className="pt-4 space-y-6">
-                {/* Hero CTA */}
+                {/* Hero text */}
                 <div>
-                  <p className="text-[10px] tracking-widests uppercase text-stone-400 mb-3 font-medium">Hero Banner</p>
-                  <Field label="Hero Button Text" hint="Text on the CTA button in every slide.">
-                    <input value={form.heroCta || ""} onChange={(e) => update("heroCta", e.target.value)} placeholder="Shop Now" className={inputCls} />
-                  </Field>
+                  <p className="text-[10px] tracking-widests uppercase text-stone-400 mb-3 font-medium">Hero Banner — Default Slide Texts</p>
+                  <p className="text-xs text-stone-400 mb-4 bg-stone-50 px-3 py-2">
+                    These control the text on the hero when no custom slides are added. To set text per-slide, use the <strong>Add Slide</strong> button above.
+                  </p>
+                  <div className="space-y-3">
+                    <Field label="Tagline" hint='Small uppercase text above the title — e.g. "New Collection 2024"'>
+                      <input value={form.heroTagline || ""} onChange={(e) => update("heroTagline", e.target.value)} placeholder="New Collection 2024" className={inputCls} />
+                    </Field>
+                    <Field label="Title" hint="Large headline — e.g. Elevate Your Style">
+                      <input value={form.heroTitle || ""} onChange={(e) => update("heroTitle", e.target.value)} placeholder="Elevate Your Style" className={inputCls} />
+                    </Field>
+                    <Field label="Subtitle" hint="Smaller line below the title">
+                      <input value={form.heroSubtitle || ""} onChange={(e) => update("heroSubtitle", e.target.value)} placeholder="Discover curated luxury fashion crafted for the discerning few" className={inputCls} />
+                    </Field>
+                    <Field label="Button Text" hint='Text on the CTA button — e.g. "Shop Now"'>
+                      <input value={form.heroCta || ""} onChange={(e) => update("heroCta", e.target.value)} placeholder="Shop Now" className={inputCls} />
+                    </Field>
+                  </div>
                 </div>
 
                 <div className="border-t border-stone-50 pt-4">

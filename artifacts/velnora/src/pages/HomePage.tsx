@@ -19,7 +19,16 @@ export default function HomePage() {
   const { products: bestSellers } = useProducts({ bestSeller: true });
   const [heroIdx, setHeroIdx] = useState(0);
 
-  const slides = settings.banners && settings.banners.length > 0 ? settings.banners : DEFAULT_BANNERS;
+  const defaultSlides = [
+    {
+      ...DEFAULT_BANNERS[0],
+      tagline: settings.heroTagline || DEFAULT_BANNERS[0].tagline,
+      title: settings.heroTitle || DEFAULT_BANNERS[0].title,
+      subtitle: settings.heroSubtitle || DEFAULT_BANNERS[0].subtitle,
+    },
+    ...DEFAULT_BANNERS.slice(1),
+  ];
+  const slides = settings.banners && settings.banners.length > 0 ? settings.banners : defaultSlides;
 
   const featuredProducts =
     settings.featuredProductIds && settings.featuredProductIds.length > 0
